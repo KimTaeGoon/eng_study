@@ -1,0 +1,54 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ─────────────────────────────────────────────
+# 개인 정보 · 저작권 자료 — 절대 커밋하지 않음
+# (이 저장소와 GitHub Pages 사이트는 공개됨)
+# ─────────────────────────────────────────────
+
+# 교재·기출 등 개인 자료
+private-data/
+
+# 앱 백업 파일 (학습 기록, 내 단어)
+*.backup.json
+
+# 환경 변수 · 비밀 키 (API 키, DB 접속 정보 등)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# 로컬 데이터베이스 파일 · 덤프
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.dump
+*.sql.gz
+db-data/
+supabase/.temp/
+.firebase/

@@ -1,0 +1,159 @@
+import { useLiveQuery } from 'dexie-react-hooks'
+import { useEffect, useState, type ChangeEvent } from 'react'
+import { downloadBlob, exportBackup, importWords, restoreBackup } from '../lib/data'
+import { db, today, type ExamTag } from '../lib/db'
+import { getSettings, saveSettings, type Settings as S } from '../lib/study'
+
+const TAGS: { value: ExamTag; label: string }[] = [
+  { value: 'toeic', label: 'TOEIC' },
+  { value: 'toefl', label: 'TOEFL' },
+  { value: 'common', label: '공통' },
+]
+
+export default function Settings() {
+  const [s, setS] = useState<S | null>(null)
+  const [msg, setMsg] = useState('')
+  const [paste, setPaste] = useState('')
+  const lastBackup = useLiveQuery(() => db.meta.get('lastBackup'))
+
+  useEffect(() => {
+    getSettings().then(setS)
+  }, [])
+
+  function update(next: S) {
+    setS(next)
+    saveSettings(next)
+  }
+
+  async function run(fn: () => Promise<string>) {
+    try {
+      setMsg(await fn())
+    } catch (e) {
+      setMsg(`⚠️ ${(e as Error).message}`)
+    }
+  }
+
+  const readFile = (handler: (text: string) => Promise<string>) => async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (file) run(async () => handler(await file.text()))
+  }
+
+  if (!s) return null
+
+  return (
+    <div className="space-y-4">
+      <h1 className="text-2xl font-bold">설정</h1>
+
+      {msg && (
+        <div className="card text-sm" onClick={() => setMsg('')}>
+          {msg}
+        </div>
+      )}
+
+      <section className="card space-y-3">
+        <h2 className="font-semibold">학습</h2>
+        <label className="flex items-center justify-between gap-3">
+          <span>하루 새 단어 수</span>
+          <input
+            type="number"
+            min={0}
+            max={200}
+            className="input w-24 text-right"
+            value={s.dailyNew}
+            onChange={(e) => update({ ...s, dailyNew: Math.max(0, Number(e.target.value) || 0) })}
+          />
+        </label>
+        <div>
+          <div className="mb-2">새 단어 범위 (선택 안 하면 전체)</div>
+          <div className="flex gap-2">
+            {TAGS.map((t) => {
+              const on = s.tags.includes(t.value)
+              return (
+                <button
+                  key={t.value}
+                  type="button"
+                  className={on ? 'btn-primary py-2' : 'btn-ghost py-2'}
+                  onClick={() => update({ ...s, tags: on ? s.tags.filter((x) => x !== t.value) : [...s.tags, t.value] })}
+                >
+                  {t.label}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="card space-y-3">
+        <h2 className="font-semibold">백업 / 복원</h2>
+        <p className="text-sm text-slate-500">
+          학습 기록과 내 단어는 이 기기에만 저장됩니다. 브라우저 데이터 삭제에 대비해 주기적으로 백업하세요.
+          {lastBackup && <> 마지막 백업: {new Date(lastBackup.value as string).toLocaleString()}</>}
+        </p>
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            className="btn-primary"
+            onClick={() =>
+              run(async () => {
+                downloadBlob(await exportBackup(), `eng-${today()}.backup.json`)
+                return '✅ 백업 파일을 저장했습니다.'
+              })
+            }
+          >
+            백업하기
+          </button>
+          <label className="btn-ghost cursor-pointer">
+            복원하기
+            <input
+              type="file"
+              accept=".json,application/json"
+              className="hidden"
+              onChange={readFile(async (text) => {
+                const r = await restoreBackup(text)
+                return `✅ 복원 완료: 내 단어 ${r.words}개, 학습 카드 ${r.cards}개`
+              })}
+            />
+          </label>
+        </div>
+      </section>
+
+      <section className="card space-y-3">
+        <h2 className="font-semibold">단어 가져오기</h2>
+        <p className="text-sm text-slate-500">
+          CSV(<code>word,meaning,pos,example,tags</code>) 또는 JSON 배열. 가져온 단어는 &lsquo;내 단어&rsquo;로 이 기기에만 저장됩니다.
+        </p>
+        <label className="btn-ghost w-full cursor-pointer">
+          파일 선택
+          <input
+            type="file"
+            accept=".csv,.json,.txt,text/csv,application/json"
+            className="hidden"
+            onChange={readFile(async (text) => `✅ ${await importWords(text)}개 단어를 가져왔습니다.`)}
+          />
+        </label>
+        <textarea
+          className="input font-mono text-sm"
+          rows={4}
+          placeholder={'또는 붙여넣기\nnegotiate,협상하다,v.,We negotiated a new contract.,toeic'}
+          value={paste}
+          onChange={(e) => setPaste(e.target.value)}
+        />
+        <button
+          type="button"
+          className="btn-primary w-full"
+          disabled={!paste.trim()}
+          onClick={() =>
+            run(async () => {
+              const n = await importWords(paste)
+              setPaste('')
+              return `✅ ${n}개 단어를 가져왔습니다.`
+            })
+          }
+        >
+          붙여넣은 내용 가져오기
+        </button>
+      </section>
+    </div>
+  )
+}
