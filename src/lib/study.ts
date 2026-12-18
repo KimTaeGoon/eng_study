@@ -43,10 +43,10 @@ export async function buildQueue(now = Date.now()): Promise<QueueItem[]> {
   const fresh: QueueItem[] = []
   if (remainingNew > 0) {
     const studied = new Set(await db.cards.toCollection().primaryKeys())
-    const candidates = await db.words
-      .filter((w) => !studied.has(w.id) && matchesTags(w, settings.tags))
-      .limit(remainingNew)
-      .toArray()
+    // 개인 단어(rank 없음)를 먼저, 그다음 빈도 순위 순
+    const candidates = (await db.words.filter((w) => !studied.has(w.id) && matchesTags(w, settings.tags)).toArray())
+      .sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0))
+      .slice(0, remainingNew)
     for (const word of candidates) fresh.push({ word, card: newCard(word.id), isNew: true })
   }
 

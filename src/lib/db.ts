@@ -17,6 +17,8 @@ export interface Word {
   exampleKo?: string
   tags: ExamTag[]
   source: Source
+  /** 단어 목록 내 빈도 순위 (작을수록 먼저 학습). 개인 단어는 없음 */
+  rank?: number
 }
 
 /** SRS(SM-2) 상태. 한 번도 학습하지 않은 단어는 레코드가 없음 */

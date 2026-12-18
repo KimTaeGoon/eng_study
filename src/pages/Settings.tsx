@@ -154,6 +154,21 @@ export default function Settings() {
           붙여넣은 내용 가져오기
         </button>
       </section>
+
+      <section className="card space-y-1 text-xs text-slate-500">
+        <h2 className="text-sm font-semibold text-slate-700 dark:text-slate-300">출처</h2>
+        <p>
+          기본 단어 목록: TOEIC Service List 1.2, New Academic Word List 1.2 — Browne, C., Culligan, B. &amp; Phillips, J. (
+          <a className="underline" href="https://www.newgeneralservicelist.com" target="_blank" rel="noreferrer">
+            newgeneralservicelist.com
+          </a>
+          ),{' '}
+          <a className="underline" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">
+            CC BY-SA 4.0
+          </a>
+        </p>
+        <p>한국어 뜻·예문은 AI가 생성한 것으로 오류가 있을 수 있습니다. 단어 데이터는 같은 라이선스(CC BY-SA 4.0)로 배포됩니다.</p>
+      </section>
     </div>
   )
 }

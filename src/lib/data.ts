@@ -1,4 +1,4 @@
-import bundled from '../data/words.json'
+import bundledMeta from '../data/words-meta.json'
 import { db, type Card, type DayLog, type ExamTag, type Word } from './db'
 
 type RawWord = {
@@ -8,6 +8,7 @@ type RawWord = {
   example?: string
   exampleKo?: string
   tags?: string[]
+  rank?: number
 }
 
 const VALID_TAGS: ExamTag[] = ['toeic', 'toefl', 'common']
@@ -25,22 +26,25 @@ function normalize(raw: RawWord, source: Word['source']): Word {
     exampleKo: raw.exampleKo?.trim() || undefined,
     tags: tags.length ? tags : ['common'],
     source,
+    rank: raw.rank,
   }
 }
 
-/** 앱에 포함된 단어 데이터를 버전이 바뀐 경우에만 DB에 반영 */
+/** 앱에 포함된 단어 데이터를 버전이 바뀐 경우에만 DB에 반영 (큰 JSON은 이때만 불러옴) */
 export async function syncBundled() {
   const current = await db.meta.get('bundledVersion')
-  if (current?.value === bundled.version) return
+  if (current?.value === bundledMeta.version) return
+  const { default: bundled } = await import('../data/words.json')
   const words = (bundled.words as RawWord[]).map((w) => normalize(w, 'bundled'))
   const ids = new Set(words.map((w) => w.id))
-  await db.transaction('rw', db.words, db.meta, async () => {
+  await db.transaction('rw', db.words, db.cards, db.meta, async () => {
     const stale = await db.words
       .where('source')
       .equals('bundled')
       .filter((w) => !ids.has(w.id))
       .primaryKeys()
     await db.words.bulkDelete(stale)
+    await db.cards.bulkDelete(stale) // 목록에서 빠진 단어의 학습 기록도 정리
     await db.words.bulkPut(words)
     await db.meta.put({ key: 'bundledVersion', value: bundled.version })
   })

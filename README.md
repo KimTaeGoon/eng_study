@@ -19,7 +19,20 @@ npm run build    # dist/ 생성 (정적 호스팅에 올리면 오프라인·홈
 | 가져올 원본 파일 | `private-data/` | ❌ (.gitignore) |
 | 백업 파일 | `*.backup.json` | ❌ (.gitignore) |
 
-`src/data/words.json`의 `version`을 올리면 앱 실행 시 기본 단어가 다시 동기화됩니다.
+## 기본 단어 데이터
+
+- 단어 목록: [TOEIC Service List 1.2](https://www.newgeneralservicelist.com/toeic-service-list) (1,250개), [New Academic Word List 1.2](https://www.newgeneralservicelist.com/new-academic-word-list) (957개) — Browne, Culligan & Phillips, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- 한국어 뜻·품사·예문·예문 번역: AI 생성 (`scripts/gen/*.tsv`). 오류가 있을 수 있음
+- `src/data/words.json`은 위 목록의 2차 저작물이므로 **CC BY-SA 4.0**으로 배포됩니다.
+
+수정·추가 방법:
+
+```bash
+# scripts/gen/*.tsv 편집 (탭 구분: word  pos  meaning  example  exampleKo)
+node scripts/build-words.mjs   # → src/data/words.json, words-meta.json 생성 (내용이 바뀌면 version 자동 증가)
+```
+
+`version`이 바뀌면 앱 실행 시 기기의 기본 단어가 다시 동기화됩니다. 학습 기록과 내 단어는 유지됩니다.
 
 ## 구조
 
