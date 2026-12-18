@@ -34,6 +34,14 @@ node scripts/build-words.mjs   # → src/data/words.json, words-meta.json 생성
 
 `version`이 바뀌면 앱 실행 시 기기의 기본 단어가 다시 동기화됩니다. 학습 기록과 내 단어는 유지됩니다.
 
+## 기본 연습 문제
+
+- TOEIC Part 5 스타일 100문제, TOEFL 문맥 어휘 50문제 — **AI가 새로 작성한 문제이며 기출이 아님**
+- 원본: `scripts/questions/*.tsv` (탭 구분: `id exam kind category prompt A|B|C|D answer explanation`)
+- `node scripts/build-questions.mjs` → `src/data/questions.json` (보기 순서는 id 기반으로 섞임, 형식 검증 포함)
+- **id는 바꾸지 말 것** — 사용자 기기의 풀이 기록·오답노트가 id로 연결됨
+- 앱에서 🚩 신고된 문제 목록을 복사해 오면 해당 id의 문제를 수정
+
 ## 구조
 
 ```

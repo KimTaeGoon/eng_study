@@ -12,11 +12,14 @@ export default function Home() {
   const learned = useLiveQuery(() => db.cards.count())
   const total = useLiveQuery(() => db.words.count())
   const lastBackup = useLiveQuery(() => db.meta.get('lastBackup'))
+  const wrongCount = useLiveQuery(() => db.wrongs.where('resolved').equals(0).count())
+  const attempted = useLiveQuery(() => db.attempts.count())
 
   const backupAge = lastBackup
     ? Math.floor((Date.now() - new Date(lastBackup.value as string).getTime()) / 86_400_000)
     : null
-  const needBackup = (learned ?? 0) > 0 && (backupAge === null || backupAge >= BACKUP_REMIND_DAYS)
+  const hasData = (learned ?? 0) > 0 || (attempted ?? 0) > 0
+  const needBackup = hasData && (backupAge === null || backupAge >= BACKUP_REMIND_DAYS)
   const todo = (counts?.due ?? 0) + (counts?.fresh ?? 0)
 
   return (
@@ -38,11 +41,22 @@ export default function Home() {
           <Stat label="연속 학습" value={days} suffix="일" />
         </div>
         <div className="card">
-          <Stat label="오늘 학습" value={log?.reviews ?? 0} />
+          <Stat label="오늘 카드·문제" value={(log?.reviews ?? 0) + (log?.quizzes ?? 0)} />
         </div>
         <div className="card">
           <Stat label="학습한 단어" value={learned} suffix={total ? `/${total}` : ''} small />
         </div>
+      </div>
+
+      <div className="grid grid-cols-2 gap-3">
+        <Link to="/quiz" className="card text-center">
+          <div className="text-2xl">✍️</div>
+          <div className="font-semibold">문제 풀기</div>
+        </Link>
+        <Link to="/quiz/wrong" className="card text-center">
+          <div className="text-2xl font-bold">{wrongCount ?? 0}</div>
+          <div className="font-semibold">오답노트</div>
+        </Link>
       </div>
 
       {needBackup && (

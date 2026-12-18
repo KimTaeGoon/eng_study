@@ -1,5 +1,6 @@
+import questionsMeta from '../data/questions-meta.json'
 import bundledMeta from '../data/words-meta.json'
-import { db, type Card, type DayLog, type ExamTag, type Word } from './db'
+import { db, type Attempt, type Card, type DayLog, type ExamTag, type Question, type Word, type WrongNote } from './db'
 
 type RawWord = {
   word: string
@@ -30,8 +31,25 @@ function normalize(raw: RawWord, source: Word['source']): Word {
   }
 }
 
-/** 앱에 포함된 단어 데이터를 버전이 바뀐 경우에만 DB에 반영 (큰 JSON은 이때만 불러옴) */
+/** 앱에 포함된 단어·문제 데이터를 버전이 바뀐 경우에만 DB에 반영 (큰 JSON은 이때만 불러옴) */
 export async function syncBundled() {
+  await Promise.all([syncWords(), syncQuestions()])
+}
+
+async function syncQuestions() {
+  const current = await db.meta.get('questionsVersion')
+  if (current?.value === questionsMeta.version) return
+  const { default: bundled } = await import('../data/questions.json')
+  const questions = (bundled.questions as Omit<Question, 'source'>[]).map((q) => ({ ...q, source: 'bundled' as const }))
+  await db.transaction('rw', db.questions, db.meta, async () => {
+    // 오답노트·시도 기록은 id로 연결되어 있으므로 빠진 문제만 지우고 기록은 남겨 둠
+    await db.questions.where('source').equals('bundled').delete()
+    await db.questions.bulkPut(questions)
+    await db.meta.put({ key: 'questionsVersion', value: bundled.version })
+  })
+}
+
+async function syncWords() {
   const current = await db.meta.get('bundledVersion')
   if (current?.value === bundledMeta.version) return
   const { default: bundled } = await import('../data/words.json')
@@ -110,23 +128,35 @@ function parseCsv(text: string): string[][] {
 
 // ---------- 백업 / 복원 ----------
 
+/** 백업에 포함할 설정 키 (기본 데이터 버전 등은 제외) */
+const BACKUP_META_KEYS = ['settings', 'quizSettings', 'flagged']
+
 interface Backup {
   app: 'eng-study'
-  version: 1
+  version: 1 | 2
   exportedAt: string
   userWords: Word[]
   cards: Card[]
   logs: DayLog[]
+  // version 2~
+  userQuestions?: Question[]
+  attempts?: Attempt[]
+  wrongs?: WrongNote[]
+  meta?: { key: string; value: unknown }[]
 }
 
 export async function exportBackup(): Promise<Blob> {
   const data: Backup = {
     app: 'eng-study',
-    version: 1,
+    version: 2,
     exportedAt: new Date().toISOString(),
     userWords: await db.words.where('source').equals('user').toArray(),
     cards: await db.cards.toArray(),
     logs: await db.logs.toArray(),
+    userQuestions: await db.questions.where('source').equals('user').toArray(),
+    attempts: await db.attempts.toArray(),
+    wrongs: await db.wrongs.toArray(),
+    meta: (await db.meta.bulkGet(BACKUP_META_KEYS)).filter((m) => m !== undefined),
   }
   await db.meta.put({ key: 'lastBackup', value: data.exportedAt })
   return new Blob([JSON.stringify(data)], { type: 'application/json' })
@@ -135,12 +165,21 @@ export async function exportBackup(): Promise<Blob> {
 export async function restoreBackup(text: string) {
   const data = JSON.parse(text) as Backup
   if (data.app !== 'eng-study') throw new Error('이 앱의 백업 파일이 아닙니다.')
-  await db.transaction('rw', db.words, db.cards, db.logs, async () => {
+  await db.transaction('rw', [db.words, db.cards, db.logs, db.questions, db.attempts, db.wrongs, db.meta], async () => {
     await db.words.bulkPut(data.userWords)
     await db.cards.bulkPut(data.cards)
     await db.logs.bulkPut(data.logs)
+    await db.questions.bulkPut(data.userQuestions ?? [])
+    // 시도 기록은 자동 증가 id라 (문제, 시각)이 같은 기록은 건너뛰고 id 없이 추가
+    const key = (a: Attempt) => `${a.questionId}|${a.at}`
+    const existing = new Set((await db.attempts.toArray()).map(key))
+    await db.attempts.bulkAdd(
+      (data.attempts ?? []).filter((a) => !existing.has(key(a))).map(({ id: _id, ...a }) => a),
+    )
+    await db.wrongs.bulkPut(data.wrongs ?? [])
+    await db.meta.bulkPut((data.meta ?? []).filter((m) => BACKUP_META_KEYS.includes(m.key)))
   })
-  return { words: data.userWords.length, cards: data.cards.length }
+  return { words: data.userWords.length, cards: data.cards.length, questions: data.userQuestions?.length ?? 0 }
 }
 
 export function downloadBlob(blob: Blob, filename: string) {

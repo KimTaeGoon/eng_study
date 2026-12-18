@@ -1,0 +1,51 @@
+# TOEIC Part 5 스타일 연습 문제 (AI 작성, 기출 아님)
+p5-001	toeic	part5	품사	The new software has made the ordering process much more _____.	efficient|efficiently|efficiency|efficiencies	A	make + 목적어 + 목적격 보어 구조이며 more 뒤에 보어 자리이므로 형용사 efficient가 와야 한다. "주문 과정을 훨씬 더 효율적으로 만들었다."
+p5-002	toeic	part5	품사	Ms. Patel responded _____ to every customer complaint last month.	prompt|promptly|promptness|prompted	B	자동사 responded를 수식하는 자리이므로 부사 promptly가 정답이다. "Patel 씨는 지난달 모든 고객 불만에 신속하게 대응했다."
+p5-003	toeic	part5	품사	The _____ of the new branch office has been delayed until spring.	open|opened|opening|opens	C	관사 The와 전치사 of 사이 명사 자리이므로 opening(개점)이 정답이다. "새 지점의 개점이 봄까지 연기되었다."
+p5-004	toeic	part5	품사	Applicants should have a _____ understanding of basic accounting principles.	thorough|thoroughly|thoroughness|more thoroughly	A	관사 a와 명사 understanding 사이에서 명사를 수식하는 형용사 자리다. "지원자는 기본 회계 원칙을 철저히 이해하고 있어야 한다."
+p5-005	toeic	part5	품사	All visitors must sign in at the front desk upon _____.	arrive|arrival|arrived|arriving at	B	전치사 upon 뒤 명사 자리이며 upon arrival은 '도착하자마자'라는 관용 표현이다.
+p5-006	toeic	part5	품사	The marketing team worked _____ to launch the campaign on schedule.	tireless|tirelessly|tiredness|tire	B	자동사 worked를 수식하는 부사 자리다. "마케팅 팀은 캠페인을 일정대로 시작하기 위해 지칠 줄 모르고 일했다."
+p5-007	toeic	part5	품사	The hotel is known for its _____ staff and comfortable rooms.	courteous|courteously|courtesy|courtesies	A	소유격 its와 명사 staff 사이 형용사 자리다. "그 호텔은 예의 바른 직원과 편안한 객실로 유명하다."
+p5-008	toeic	part5	품사	Sales of the new laptop have been _____ higher than expected.	consider|considerable|considerably|consideration	C	비교급 형용사 higher를 수식하는 부사 자리다. considerably는 비교급을 강조한다. "새 노트북 판매가 예상보다 상당히 높았다."
+p5-009	toeic	part5	품사	Please read the safety instructions _____ before operating the machine.	careful|carefully|care|carefulness	B	동사 read와 목적어를 수식하는 부사 자리다. "기계를 작동하기 전에 안전 지침을 주의 깊게 읽으세요."
+p5-010	toeic	part5	품사	The company's success depends largely on the _____ of its employees.	dedicate|dedicated|dedication|dedicating	C	the와 of 사이 명사 자리다. "회사의 성공은 주로 직원들의 헌신에 달려 있다."
+p5-011	toeic	part5	동사 시제	By the time the manager arrived, the meeting _____ already.	begins|has begun|had begun|will begin	C	관리자가 도착한(과거) 시점보다 더 이전에 완료된 일이므로 과거완료 had begun이 정답이다.
+p5-012	toeic	part5	동사 시제	Mr. Kim _____ for the company since 2015.	works|is working|has worked|will work	C	since + 과거 시점은 현재완료와 함께 쓴다. "김 씨는 2015년부터 그 회사에서 일해 왔다."
+p5-013	toeic	part5	동사 시제	The quarterly report _____ to all shareholders next Monday.	sent|was sent|will be sent|has sent	C	next Monday는 미래 시점이고 보고서는 '보내지는' 대상이므로 미래 수동태 will be sent가 정답이다.
+p5-014	toeic	part5	수동태	The new safety regulations _____ by the board last week.	approved|were approved|have approved|approving	B	규정은 '승인되는' 대상이고 last week는 과거이므로 과거 수동태 were approved가 정답이다.
+p5-015	toeic	part5	수일치	Each of the participants _____ a certificate at the end of the workshop.	receive|receives|receiving|have received	B	Each of + 복수 명사는 단수 취급하므로 receives가 정답이다.
+p5-016	toeic	part5	동사 시제	If the shipment _____ tomorrow, we will contact the supplier.	does not arrive|will not arrive|did not arrive|not arriving	A	조건의 부사절(if절)에서는 미래 대신 현재 시제를 쓴다. "배송품이 내일 도착하지 않으면 공급업체에 연락하겠다."
+p5-017	toeic	part5	수동태	Customers are _____ to keep their receipts for possible returns.	advise|advising|advised|advice	C	be advised to do는 '~하도록 권고받다'라는 수동태 표현이다.
+p5-018	toeic	part5	수일치	The list of approved vendors _____ updated every six months.	is|are|be|being	A	주어의 핵심은 단수 명사 The list이므로 is가 정답이다. of approved vendors는 수식어다.
+p5-019	toeic	part5	동사 시제	Ms. Lopez _____ the client when you called her this morning.	meets|was meeting|has met|will meet	B	오늘 아침 전화했을 때 진행 중이던 동작이므로 과거진행 was meeting이 정답이다.
+p5-020	toeic	part5	가정법	Had we known about the traffic, we _____ earlier.	leave|will leave|would have left|had left	C	Had we known은 If we had known의 도치로, 과거 사실 반대 가정이다. 주절은 would have p.p.를 쓴다.
+p5-021	toeic	part5	전치사	The conference room is available _____ 9 a.m. and 5 p.m.	between|among|from|during	A	between A and B 구문이다. "회의실은 오전 9시부터 오후 5시 사이에 이용할 수 있다."
+p5-022	toeic	part5	전치사	The package should arrive _____ three business days.	within|until|since|by	A	within + 기간은 '~ 이내에'라는 뜻이다. until과 by는 시점과 함께 쓴다.
+p5-023	toeic	part5	전치사	_____ the heavy rain, the outdoor concert went ahead as planned.	Although|Despite|Because|However	B	빈칸 뒤가 명사구(the heavy rain)이므로 전치사 Despite가 정답이다. Although는 절을 이끈다.
+p5-024	toeic	part5	전치사	Please submit your expense report _____ Friday at the latest.	until|by|within|during	B	by는 '~까지' 완료되어야 하는 기한을 나타낸다. until은 상태가 계속되는 것을 나타낸다.
+p5-025	toeic	part5	전치사	The museum will be closed _____ the renovation period.	while|during|for|since	B	during + 명사(기간 이름)는 '~ 동안'이다. while은 절을 이끈다.
+p5-026	toeic	part5	전치사	_____ the new policy, all employees must wear ID badges.	According to|In spite of|Instead of|Because	A	According to는 '~에 따라'라는 뜻이다. "새 정책에 따라 모든 직원은 사원증을 착용해야 한다."
+p5-027	toeic	part5	전치사	The store is located directly _____ the bank on Main Street.	across from|between|among|along	A	across from은 '~의 맞은편에'라는 뜻이다. between은 두 대상이 필요하다.
+p5-028	toeic	part5	전치사	All orders placed _____ noon will be shipped the same day.	before|until|while|since	A	'정오 전에 접수된 주문'이 자연스럽다. until은 동작의 지속을 나타내 어색하다.
+p5-029	toeic	part5	접속사	The seminar was canceled _____ not enough people registered.	because|because of|despite|although	A	빈칸 뒤가 절(주어+동사)이고 문맥상 이유이므로 접속사 because가 정답이다.
+p5-030	toeic	part5	접속사	_____ you need any assistance, please contact the help desk.	Should|Would|Unless|Whether	A	If you should need의 도치 형태로 Should가 문두에 온다. "도움이 필요하시면 지원 데스크에 연락하세요."
+p5-031	toeic	part5	접속사	Employees may work from home _____ they complete their tasks on time.	as long as|so that|in case of|even	A	as long as는 '~하는 한'이라는 조건을 나타낸다.
+p5-032	toeic	part5	접속사	_____ the price is high, the product has sold very well.	Although|Despite|Because|Unless	A	절을 이끌며 양보(비록 ~이지만)의 의미이므로 Although가 정답이다.
+p5-033	toeic	part5	접속사	The manager asked _____ the report could be finished by Thursday.	whether|that|what|which	A	asked의 목적어로 '~인지 아닌지'를 나타내는 whether가 정답이다.
+p5-034	toeic	part5	접속사	Please keep your ticket _____ you need to exit and re-enter the building.	in case|in case of|so|unless	A	in case + 절은 '~할 경우에 대비하여'이다. in case of 뒤에는 명사가 온다.
+p5-035	toeic	part5	접속사	_____ the presentation ended, the audience asked many questions.	After|During|Since then|Following	A	빈칸 뒤가 절이므로 접속사 After가 정답이다. During과 Following은 전치사다.
+p5-036	toeic	part5	상관접속사	Both the sales team _____ the marketing team attended the training.	and|or|nor|but	A	Both A and B 상관 구문이다.
+p5-037	toeic	part5	상관접속사	Payment can be made either by credit card _____ by bank transfer.	or|and|nor|but	A	either A or B 상관 구문이다.
+p5-038	toeic	part5	상관접속사	The new model is not only lighter _____ more powerful than the old one.	but also|and also|as well|or	A	not only A but also B 구문이다.
+p5-039	toeic	part5	대명사	Ms. Chen prepared the presentation slides _____.	she|her|herself|hers	C	'혼자서, 직접'이라는 강조의 재귀대명사 herself가 정답이다.
+p5-040	toeic	part5	대명사	The two companies agreed to share _____ research results.	they|them|their|theirs	C	명사 research results 앞 소유격 자리이므로 their가 정답이다.
+p5-041	toeic	part5	대명사	_____ who wish to attend the dinner should reply by Friday.	Those|They|These|Them	A	Those who는 '~하는 사람들'이라는 표현이다.
+p5-042	toeic	part5	대명사	Our prices are lower than _____ of our competitors.	that|those|them|these	B	비교 대상이 복수 명사 prices이므로 이를 받는 those가 정답이다.
+p5-043	toeic	part5	대명사	If your laptop is not working, you may borrow _____.	my|mine|me|myself	B	'나의 것(my laptop)'을 뜻하는 소유대명사 mine이 정답이다.
+p5-044	toeic	part5	관계사	The engineer _____ designed the bridge will speak at the conference.	who|which|whom|whose	A	선행사가 사람이고 빈칸 뒤에 주어가 없으므로 주격 관계대명사 who가 정답이다.
+p5-045	toeic	part5	관계사	The office, _____ windows face the park, is the largest in the building.	whose|which|that|where	A	빈칸 뒤 명사 windows를 수식하며 '그 사무실의 창문'이라는 소유 관계이므로 whose가 정답이다.
+p5-046	toeic	part5	관계사	This is the hotel _____ the annual conference was held last year.	where|which|what|who	A	빈칸 뒤가 완전한 절이고 장소 선행사이므로 관계부사 where가 정답이다.
+p5-047	toeic	part5	관계사	_____ impressed the judges most was the design's simplicity.	What|That|Which|It	A	선행사를 포함한 관계대명사 What(~한 것)이 주어절을 이끈다.
+p5-048	toeic	part5	관계사	The candidates _____ we interviewed yesterday were all well qualified.	whom|whose|which|what	A	선행사가 사람이고 interviewed의 목적어가 빠져 있으므로 목적격 whom이 정답이다.
+p5-049	toeic	part5	준동사	The company plans _____ a new factory in Vietnam next year.	open|to open|opening|opened	B	plan은 to부정사를 목적어로 취한다.
+p5-050	toeic	part5	준동사	We look forward to _____ with you on future projects.	work|working|be working|have worked	B	look forward to의 to는 전치사이므로 뒤에 동명사가 온다.

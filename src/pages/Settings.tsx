@@ -111,7 +111,7 @@ export default function Settings() {
               className="hidden"
               onChange={readFile(async (text) => {
                 const r = await restoreBackup(text)
-                return `✅ 복원 완료: 내 단어 ${r.words}개, 학습 카드 ${r.cards}개`
+                return `✅ 복원 완료: 내 단어 ${r.words}개, 학습 카드 ${r.cards}개, 내 문제 ${r.questions}개`
               })}
             />
           </label>

@@ -36,6 +36,7 @@ export interface DayLog {
   date: string
   reviews: number
   newWords: number
+  quizzes?: number
 }
 
 export interface Meta {
@@ -43,11 +44,52 @@ export interface Meta {
   value: unknown
 }
 
+/**
+ * 4지선다 문제
+ * - part5: TOEIC Part 5 빈칸 채우기 / vocab: TOEFL 문맥 속 어휘 / custom: 사용자 입력
+ * - 단어 퀴즈 문제는 단어 데이터로 즉석 생성하며 DB에 저장하지 않음 (id: "wq:...")
+ */
+export type QuestionKind = 'part5' | 'vocab' | 'custom'
+
+export interface Question {
+  id: string
+  source: Source
+  exam: ExamTag
+  kind: QuestionKind
+  category?: string
+  prompt: string
+  choices: string[]
+  answer: number // choices 인덱스
+  explanation?: string
+}
+
+export interface Attempt {
+  id?: number
+  questionId: string
+  correct: boolean
+  chosen: number // -1: 시간 초과
+  at: number
+}
+
+/** 오답노트. resolved: 0 진행 중 / 1 완료 (IndexedDB는 boolean 인덱스 불가) */
+export interface WrongNote {
+  questionId: string
+  wrongCount: number
+  streak: number // 오답노트에서 연속으로 맞힌 횟수
+  memo?: string
+  addedAt: number
+  updatedAt: number
+  resolved: 0 | 1
+}
+
 export const db = new Dexie('eng-study') as Dexie & {
   words: EntityTable<Word, 'id'>
   cards: EntityTable<Card, 'wordId'>
   logs: EntityTable<DayLog, 'date'>
   meta: EntityTable<Meta, 'key'>
+  questions: EntityTable<Question, 'id'>
+  attempts: EntityTable<Attempt, 'id'>
+  wrongs: EntityTable<WrongNote, 'questionId'>
 }
 
 db.version(1).stores({
@@ -55,6 +97,12 @@ db.version(1).stores({
   cards: 'wordId, due',
   logs: 'date',
   meta: 'key',
+})
+
+db.version(2).stores({
+  questions: 'id, source, exam, kind',
+  attempts: '++id, questionId, at',
+  wrongs: 'questionId, resolved, updatedAt',
 })
 
 export function today(d = new Date()): string {

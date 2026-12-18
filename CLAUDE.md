@@ -18,8 +18,9 @@ DB/백엔드를 추가할 때:
 
 ## 데이터 구분
 
-- `src/data/*.json` (커밋됨): 공개 단어 목록 + AI 생성 뜻·예문만. `source: 'bundled'`
-- IndexedDB `source: 'user'`: 사용자 입력/가져온 자료. 백업 파일로만 기기 밖으로 나감.
+- `src/data/*.json` (커밋됨): 공개 단어 목록 + AI 생성 뜻·예문, AI가 새로 작성한 연습 문제만. `source: 'bundled'`. 기출·교재 문제를 여기에 넣지 않는다.
+- IndexedDB `source: 'user'`: 사용자 입력/가져온 자료(내 단어, 내 문제), 풀이 기록, 오답노트. 백업 파일로만 기기 밖으로 나감.
+- 기본 문제 id(`scripts/questions/*.tsv`)는 변경 금지 — 기기의 풀이 기록·오답노트가 id로 연결됨.
 
 ## 명령
 
