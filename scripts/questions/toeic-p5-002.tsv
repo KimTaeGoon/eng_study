@@ -11,7 +11,7 @@ p5-059	toeic	part5	비교	The new office is twice as _____ as the old one.	large
 p5-060	toeic	part5	비교	The _____ we receive the payment, the sooner we can ship the order.	early|earlier|earliest|more early	B	The 비교급, the 비교급 구문이다. "대금을 빨리 받을수록 주문품을 더 빨리 발송할 수 있다."
 p5-061	toeic	part5	어휘	The hotel offers a _____ shuttle service to and from the airport.	complimentary|complementary|compliant|competent	A	complimentary는 '무료의'라는 뜻이다. complementary(보완하는)와 혼동하지 말 것.
 p5-062	toeic	part5	어휘	Please _____ the attached form and return it by Friday.	complete|compete|compile|comply	A	양식을 '작성하다'는 complete다. comply는 자동사로 with가 필요하다.
-p5-063	toeic	part5	어휘	The company will _____ all travel expenses incurred during the trip.	reimburse|refund|retrieve|reserve	A	비용을 '환급하다'는 reimburse다. refund는 구매 대금을 돌려줄 때 주로 쓴다.
+p5-063	toeic	part5	어휘	The company will _____ all travel expenses incurred during the trip.	reimburse|renew|retrieve|reserve	A	회사가 직원의 경비를 '환급하다'는 reimburse다.
 p5-064	toeic	part5	어휘	Due to high demand, the product is _____ out of stock.	temporarily|annually|previously|precisely	A	수요가 많아 '일시적으로' 품절이라는 의미가 자연스럽다.
 p5-065	toeic	part5	어휘	All employees must _____ with the new data protection rules.	comply|follow|obey|observe	A	빈칸 뒤 with가 있으므로 comply with(~을 준수하다)가 정답이다. 나머지는 타동사로 with 없이 쓴다.
 p5-066	toeic	part5	어휘	The board will make a final _____ on the merger next week.	decision|decisive|decide|decisively	A	a final 뒤 명사 자리이며 make a decision은 '결정을 내리다'라는 연어다.
@@ -36,14 +36,14 @@ p5-084	toeic	part5	어휘	The new policy will take _____ on the first of next mo
 p5-085	toeic	part5	어휘	Ms. Wong is _____ for coordinating the company's annual picnic.	responsible|responsive|responsibility|responsibly	A	be responsible for는 '~을 책임지다'라는 표현이다.
 p5-086	toeic	part5	어휘	The airline has _____ its baggage policy for international flights.	revised|reviewed for|reverted|revealed to	A	정책을 '개정했다'는 revised가 자연스럽다.
 p5-087	toeic	part5	어휘	The seminar attracted more than 300 _____ from various industries.	participants|participations|participated|participating	A	more than 300 뒤 복수 명사 자리이며 사람(참가자)이 와야 한다.
-p5-088	toeic	part5	어휘	Please _____ that all lights are turned off before leaving.	ensure|insure|assure|reassure	A	ensure that은 '~을 확실히 하다'라는 뜻이다. assure는 사람 목적어가 필요하다.
+p5-088	toeic	part5	어휘	Please _____ that all lights are turned off before leaving.	ensure|endure|assure|reassure	A	ensure that은 '~을 확실히 하다'라는 뜻이다. assure는 사람 목적어가 필요하다.
 p5-089	toeic	part5	어휘	The museum's new exhibit is _____ to open in March.	scheduled|schedule|scheduling|schedules	A	be scheduled to do는 '~할 예정이다'라는 표현이다.
 p5-090	toeic	part5	어휘	The company _____ a significant increase in profits this quarter.	reported|said|told|spoke	A	보고하다(report)가 목적어를 취하며 문맥에 맞다. told는 사람 목적어가 필요하다.
 p5-091	toeic	part5	수량 표현	_____ employee is required to complete the online training.	Every|All|Most|Many	A	단수 명사 employee와 단수 동사 is 앞이므로 Every가 정답이다.
 p5-092	toeic	part5	수량 표현	There is still a _____ amount of work to finish before the deadline.	considerable|many|few|number	A	amount는 셀 수 없는 명사와 쓰이며 형용사 considerable이 수식한다.
 p5-093	toeic	part5	수량 표현	_____ of the applicants had experience in international sales.	Few|Little|Much|Every	A	셀 수 있는 복수 명사 applicants에 대해 Few of가 쓰인다.
 p5-094	toeic	part5	부사	The shipment has _____ arrived, so we can start production.	already|yet|still|ever	A	긍정문 현재완료에서 '이미'를 나타내는 already가 정답이다. yet은 주로 부정문과 의문문에 쓴다.
-p5-095	toeic	part5	부사	The new employees have not received their ID cards _____.	yet|already|still|ever	A	부정문 현재완료 끝에서 '아직'은 yet이다.
+p5-095	toeic	part5	부사	The new employees have not received their ID cards _____.	yet|already|soon|ever	A	부정문 현재완료 끝에서 '아직'은 yet이다.
 p5-096	toeic	part5	부사	Ms. Okafor _____ visits the overseas branches more than twice a year.	rarely|already|soon|ago	A	빈도 부사 자리이며 '1년에 두 번 넘게는 거의 방문하지 않는다'가 자연스럽다.
 p5-097	toeic	part5	부사	The meeting lasted _____ three hours.	nearly|near|nearest|nearby	A	숫자 앞에서 '거의'라는 뜻의 부사 nearly가 정답이다.
 p5-098	toeic	part5	도치	Not only _____ the deadline, but she also exceeded expectations.	did she meet|she met|she did meet|met she	A	부정어 Not only가 문두에 오면 조동사와 주어가 도치된다.

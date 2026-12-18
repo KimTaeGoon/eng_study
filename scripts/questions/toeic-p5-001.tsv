@@ -23,13 +23,13 @@ p5-021	toeic	part5	전치사	The conference room is available _____ 9 a.m. and 5
 p5-022	toeic	part5	전치사	The package should arrive _____ three business days.	within|until|since|by	A	within + 기간은 '~ 이내에'라는 뜻이다. until과 by는 시점과 함께 쓴다.
 p5-023	toeic	part5	전치사	_____ the heavy rain, the outdoor concert went ahead as planned.	Although|Despite|Because|However	B	빈칸 뒤가 명사구(the heavy rain)이므로 전치사 Despite가 정답이다. Although는 절을 이끈다.
 p5-024	toeic	part5	전치사	Please submit your expense report _____ Friday at the latest.	until|by|within|during	B	by는 '~까지' 완료되어야 하는 기한을 나타낸다. until은 상태가 계속되는 것을 나타낸다.
-p5-025	toeic	part5	전치사	The museum will be closed _____ the renovation period.	while|during|for|since	B	during + 명사(기간 이름)는 '~ 동안'이다. while은 절을 이끈다.
+p5-025	toeic	part5	전치사	The museum will be closed _____ the renovation period.	while|during|about|since	B	during + 명사(기간 이름)는 '~ 동안'이다. while은 절을 이끈다.
 p5-026	toeic	part5	전치사	_____ the new policy, all employees must wear ID badges.	According to|In spite of|Instead of|Because	A	According to는 '~에 따라'라는 뜻이다. "새 정책에 따라 모든 직원은 사원증을 착용해야 한다."
-p5-027	toeic	part5	전치사	The store is located directly _____ the bank on Main Street.	across from|between|among|along	A	across from은 '~의 맞은편에'라는 뜻이다. between은 두 대상이 필요하다.
-p5-028	toeic	part5	전치사	All orders placed _____ noon will be shipped the same day.	before|until|while|since	A	'정오 전에 접수된 주문'이 자연스럽다. until은 동작의 지속을 나타내 어색하다.
+p5-027	toeic	part5	전치사	The store is located directly _____ the bank on Main Street.	across from|between|among|onto	A	across from은 '~의 맞은편에'라는 뜻이다. between은 두 대상이 필요하다.
+p5-028	toeic	part5	전치사	All orders placed _____ noon will be shipped the same day.	before|until|while|among	A	'정오 전에 접수된 주문'이 자연스럽다. until은 동작의 지속을 나타내 어색하다.
 p5-029	toeic	part5	접속사	The seminar was canceled _____ not enough people registered.	because|because of|despite|although	A	빈칸 뒤가 절(주어+동사)이고 문맥상 이유이므로 접속사 because가 정답이다.
 p5-030	toeic	part5	접속사	_____ you need any assistance, please contact the help desk.	Should|Would|Unless|Whether	A	If you should need의 도치 형태로 Should가 문두에 온다. "도움이 필요하시면 지원 데스크에 연락하세요."
-p5-031	toeic	part5	접속사	Employees may work from home _____ they complete their tasks on time.	as long as|so that|in case of|even	A	as long as는 '~하는 한'이라는 조건을 나타낸다.
+p5-031	toeic	part5	접속사	Employees may work from home _____ they complete their tasks on time.	as long as|in order to|in case of|even	A	as long as는 '~하는 한'이라는 조건을 나타낸다.
 p5-032	toeic	part5	접속사	_____ the price is high, the product has sold very well.	Although|Despite|Because|Unless	A	절을 이끌며 양보(비록 ~이지만)의 의미이므로 Although가 정답이다.
 p5-033	toeic	part5	접속사	The manager asked _____ the report could be finished by Thursday.	whether|that|what|which	A	asked의 목적어로 '~인지 아닌지'를 나타내는 whether가 정답이다.
 p5-034	toeic	part5	접속사	Please keep your ticket _____ you need to exit and re-enter the building.	in case|in case of|so|unless	A	in case + 절은 '~할 경우에 대비하여'이다. in case of 뒤에는 명사가 온다.
