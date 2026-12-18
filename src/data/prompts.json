@@ -1,0 +1,38 @@
+{
+  "note": "AI가 새로 작성한 말하기·쓰기 연습 주제 (기출 아님). CC BY-SA 4.0.",
+  "prompts": [
+    { "id": "sp-001", "kind": "speaking", "type": "의견 말하기", "text": "Some people prefer to study alone, while others prefer to study in a group. Which do you prefer and why?" },
+    { "id": "sp-002", "kind": "speaking", "type": "의견 말하기", "text": "Do you agree or disagree with the following statement? It is better to have a few close friends than many casual friends." },
+    { "id": "sp-003", "kind": "speaking", "type": "의견 말하기", "text": "Should universities require all students to take a course in public speaking? Explain your opinion with reasons and examples." },
+    { "id": "sp-004", "kind": "speaking", "type": "의견 말하기", "text": "Some people think that working from home is more productive than working in an office. What is your opinion?" },
+    { "id": "sp-005", "kind": "speaking", "type": "의견 말하기", "text": "Is it more important for a city to spend money on public parks or on public transportation? Explain why." },
+    { "id": "sp-006", "kind": "speaking", "type": "의견 말하기", "text": "Do you think students should be allowed to use smartphones in class? Give specific reasons." },
+    { "id": "sp-007", "kind": "speaking", "type": "선택하기", "text": "Your school is deciding between building a new library and building a new sports center. Which one would you choose, and why?" },
+    { "id": "sp-008", "kind": "speaking", "type": "선택하기", "text": "If you could take a class in either cooking or computer programming, which would you choose? Explain your choice." },
+    { "id": "sp-009", "kind": "speaking", "type": "선택하기", "text": "Would you rather live in a large city or a small town? Use specific details to support your answer." },
+    { "id": "sp-010", "kind": "speaking", "type": "선택하기", "text": "When traveling, do you prefer to plan every detail in advance or to decide things as you go? Explain why." },
+    { "id": "sp-011", "kind": "speaking", "type": "경험 말하기", "text": "Describe a skill you learned outside of school. How did you learn it, and why is it important to you?" },
+    { "id": "sp-012", "kind": "speaking", "type": "경험 말하기", "text": "Talk about a time when you had to solve a difficult problem. What did you do, and what did you learn?" },
+    { "id": "sp-013", "kind": "speaking", "type": "경험 말하기", "text": "Describe a person who has had a positive influence on you. Explain how this person influenced you." },
+    { "id": "sp-014", "kind": "speaking", "type": "경험 말하기", "text": "Describe a memorable trip you have taken. What made it memorable?" },
+    { "id": "sp-015", "kind": "speaking", "type": "업무 상황", "text": "You are a hotel manager. A guest calls to complain that the room is too noisy. Respond to the guest and offer a solution." },
+    { "id": "sp-016", "kind": "speaking", "type": "업무 상황", "text": "Your team has to finish a project by Friday, but one member is sick. Explain to your manager how you will handle the situation." },
+    { "id": "sp-017", "kind": "speaking", "type": "업무 상황", "text": "A customer wants to return a laptop that was bought two months ago. The return period is 30 days. Explain the policy and suggest an alternative." },
+    { "id": "sp-018", "kind": "speaking", "type": "업무 상황", "text": "You are organizing a company event. Describe where it will be held, what activities are planned, and why employees should attend." },
+    { "id": "sp-019", "kind": "speaking", "type": "학술 요약", "text": "Explain a scientific idea you find interesting, such as how plants make food or why the seasons change, as if you were teaching a classmate." },
+    { "id": "sp-020", "kind": "speaking", "type": "학술 요약", "text": "Some animals change their behavior during winter. Describe one or two ways animals adapt to cold weather." },
+
+    { "id": "wr-001", "kind": "writing", "type": "이메일", "text": "You recently bought a coffee machine online, but it arrived damaged. Write an email to the company. Describe the problem, explain when you bought it, and say what you would like the company to do." },
+    { "id": "wr-002", "kind": "writing", "type": "이메일", "text": "Your manager has asked you to organize a team lunch next week. Write an email to your coworkers to suggest a date and place and ask about food preferences." },
+    { "id": "wr-003", "kind": "writing", "type": "이메일", "text": "You are unable to attend a class next Monday. Write an email to your professor explaining the reason and asking how you can catch up on the material." },
+    { "id": "wr-004", "kind": "writing", "type": "이메일", "text": "A friend is visiting your city for the first time. Write an email recommending three places to visit and explaining why." },
+    { "id": "wr-005", "kind": "writing", "type": "토론 의견", "text": "Your professor asks: Should governments invest more in renewable energy even if it raises electricity prices in the short term? Write a post giving your opinion and responding to the idea that cost should be the main concern." },
+    { "id": "wr-006", "kind": "writing", "type": "토론 의견", "text": "Your professor asks: Is it better for students to specialize early in one subject or to study a wide range of subjects? State your view with reasons and examples." },
+    { "id": "wr-007", "kind": "writing", "type": "토론 의견", "text": "Your professor asks: Has social media improved or harmed the way people communicate? Contribute your opinion to the class discussion." },
+    { "id": "wr-008", "kind": "writing", "type": "토론 의견", "text": "Your professor asks: Should museums return historical objects to the countries they came from? Explain your position." },
+    { "id": "wr-009", "kind": "writing", "type": "에세이", "text": "Do you agree or disagree: Technology has made people's lives less stressful. Use specific reasons and examples to support your answer." },
+    { "id": "wr-010", "kind": "writing", "type": "에세이", "text": "Some people believe that companies should be required to let employees work four days a week. Do you agree? Explain why or why not." },
+    { "id": "wr-011", "kind": "writing", "type": "에세이", "text": "What is the most important quality of a good leader? Use specific examples to support your answer." },
+    { "id": "wr-012", "kind": "writing", "type": "에세이", "text": "Is it better to learn a new language at a young age or as an adult? Support your opinion with reasons." }
+  ]
+}

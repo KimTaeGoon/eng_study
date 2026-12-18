@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
 import { db, today } from '../lib/db'
+import { daysUntil, getGoal } from '../lib/practice'
 import { countToday, streak } from '../lib/study'
 
 const BACKUP_REMIND_DAYS = 7
@@ -14,6 +15,8 @@ export default function Home() {
   const lastBackup = useLiveQuery(() => db.meta.get('lastBackup'))
   const wrongCount = useLiveQuery(() => db.wrongs.where('resolved').equals(0).count())
   const attempted = useLiveQuery(() => db.attempts.count())
+  const goal = useLiveQuery(getGoal)
+  const dday = goal ? daysUntil(goal.date) : null
 
   const backupAge = lastBackup
     ? Math.floor((Date.now() - new Date(lastBackup.value as string).getTime()) / 86_400_000)
@@ -25,6 +28,23 @@ export default function Home() {
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">오늘의 학습</h1>
+
+      {goal ? (
+        <Link to="/settings" className="card flex items-center justify-between bg-gradient-to-r from-blue-600 to-indigo-600 text-white ring-0">
+          <div>
+            <div className="text-sm opacity-80">
+              {goal.exam}
+              {goal.target && ` · 목표 ${goal.target}`}
+            </div>
+            <div className="text-xs opacity-70">{goal.date}</div>
+          </div>
+          <div className="text-3xl font-bold tabular-nums">{dday === 0 ? 'D-DAY' : dday! > 0 ? `D-${dday}` : `D+${-dday!}`}</div>
+        </Link>
+      ) : (
+        <Link to="/settings" className="block text-sm text-slate-500">
+          🎯 시험 날짜를 설정하면 D-day가 표시됩니다 ›
+        </Link>
+      )}
 
       <div className="card space-y-4">
         <div className="grid grid-cols-2 gap-3 text-center">
@@ -41,7 +61,7 @@ export default function Home() {
           <Stat label="연속 학습" value={days} suffix="일" />
         </div>
         <div className="card">
-          <Stat label="오늘 카드·문제" value={(log?.reviews ?? 0) + (log?.quizzes ?? 0)} />
+          <Stat label="오늘 학습 수" value={(log?.reviews ?? 0) + (log?.quizzes ?? 0) + (log?.practices ?? 0)} />
         </div>
         <div className="card">
           <Stat label="학습한 단어" value={learned} suffix={total ? `/${total}` : ''} small />

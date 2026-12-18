@@ -1,6 +1,6 @@
 import questionsMeta from '../data/questions-meta.json'
 import bundledMeta from '../data/words-meta.json'
-import { db, type Attempt, type Card, type DayLog, type ExamTag, type Question, type Word, type WrongNote } from './db'
+import { db, type Attempt, type Card, type DayLog, type ExamTag, type Question, type Word, type Writing, type WrongNote } from './db'
 
 type RawWord = {
   word: string
@@ -129,7 +129,7 @@ function parseCsv(text: string): string[][] {
 // ---------- 백업 / 복원 ----------
 
 /** 백업에 포함할 설정 키 (기본 데이터 버전 등은 제외) */
-const BACKUP_META_KEYS = ['settings', 'quizSettings', 'flagged']
+const BACKUP_META_KEYS = ['settings', 'quizSettings', 'flagged', 'goal', 'listenSettings', 'speakSettings']
 
 interface Backup {
   app: 'eng-study'
@@ -142,6 +142,7 @@ interface Backup {
   userQuestions?: Question[]
   attempts?: Attempt[]
   wrongs?: WrongNote[]
+  writings?: Writing[]
   meta?: { key: string; value: unknown }[]
 }
 
@@ -156,6 +157,7 @@ export async function exportBackup(): Promise<Blob> {
     userQuestions: await db.questions.where('source').equals('user').toArray(),
     attempts: await db.attempts.toArray(),
     wrongs: await db.wrongs.toArray(),
+    writings: await db.writings.toArray(),
     meta: (await db.meta.bulkGet(BACKUP_META_KEYS)).filter((m) => m !== undefined),
   }
   await db.meta.put({ key: 'lastBackup', value: data.exportedAt })
@@ -165,7 +167,7 @@ export async function exportBackup(): Promise<Blob> {
 export async function restoreBackup(text: string) {
   const data = JSON.parse(text) as Backup
   if (data.app !== 'eng-study') throw new Error('이 앱의 백업 파일이 아닙니다.')
-  await db.transaction('rw', [db.words, db.cards, db.logs, db.questions, db.attempts, db.wrongs, db.meta], async () => {
+  await db.transaction('rw', [db.words, db.cards, db.logs, db.questions, db.attempts, db.wrongs, db.writings, db.meta], async () => {
     await db.words.bulkPut(data.userWords)
     await db.cards.bulkPut(data.cards)
     await db.logs.bulkPut(data.logs)
@@ -177,6 +179,8 @@ export async function restoreBackup(text: string) {
       (data.attempts ?? []).filter((a) => !existing.has(key(a))).map(({ id: _id, ...a }) => a),
     )
     await db.wrongs.bulkPut(data.wrongs ?? [])
+    const seen = new Set((await db.writings.toArray()).map((w) => w.createdAt))
+    await db.writings.bulkAdd((data.writings ?? []).filter((w) => !seen.has(w.createdAt)).map(({ id: _id, ...w }) => w))
     await db.meta.bulkPut((data.meta ?? []).filter((m) => BACKUP_META_KEYS.includes(m.key)))
   })
   return { words: data.userWords.length, cards: data.cards.length, questions: data.userQuestions?.length ?? 0 }

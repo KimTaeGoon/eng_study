@@ -3,6 +3,7 @@ import { useEffect, useState, type ChangeEvent } from 'react'
 import { downloadBlob, exportBackup, importWords, restoreBackup } from '../lib/data'
 import { db, today, type ExamTag } from '../lib/db'
 import { getSettings, saveSettings, type Settings as S } from '../lib/study'
+import { getGoal, saveGoal, type Goal } from '../lib/practice'
 
 const TAGS: { value: ExamTag; label: string }[] = [
   { value: 'toeic', label: 'TOEIC' },
@@ -50,6 +51,8 @@ export default function Settings() {
           {msg}
         </div>
       )}
+
+      <GoalSection />
 
       <section className="card space-y-3">
         <h2 className="font-semibold">학습</h2>
@@ -170,5 +173,62 @@ export default function Settings() {
         <p>한국어 뜻·예문은 AI가 생성한 것으로 오류가 있을 수 있습니다. 단어 데이터는 같은 라이선스(CC BY-SA 4.0)로 배포됩니다.</p>
       </section>
     </div>
+  )
+}
+
+const EXAMS = ['TOEIC', 'TOEFL', 'TOEIC Speaking', 'IELTS', '기타']
+
+function GoalSection() {
+  const [goal, setGoal] = useState<Goal>({ exam: 'TOEIC', date: '', target: '' })
+  const [saved, setSaved] = useState(false)
+
+  useEffect(() => {
+    getGoal().then((g) => {
+      if (g) {
+        setGoal(g)
+        setSaved(true)
+      }
+    })
+  }, [])
+
+  return (
+    <section className="card space-y-3">
+      <h2 className="font-semibold">🎯 시험 목표 (D-day)</h2>
+      <div className="flex gap-2">
+        <select className="input" value={goal.exam} onChange={(e) => setGoal({ ...goal, exam: e.target.value })}>
+          {EXAMS.map((x) => (
+            <option key={x}>{x}</option>
+          ))}
+        </select>
+        <input type="date" className="input" value={goal.date} onChange={(e) => setGoal({ ...goal, date: e.target.value })} />
+      </div>
+      <input className="input" placeholder="목표 점수 (예: 850, 100)" value={goal.target ?? ''} onChange={(e) => setGoal({ ...goal, target: e.target.value })} />
+      <div className="flex gap-2">
+        <button
+          type="button"
+          className="btn-primary flex-1 py-2"
+          disabled={!goal.date}
+          onClick={async () => {
+            await saveGoal(goal)
+            setSaved(true)
+          }}
+        >
+          {saved ? '목표 수정' : '목표 저장'}
+        </button>
+        {saved && (
+          <button
+            type="button"
+            className="btn-ghost py-2"
+            onClick={async () => {
+              await saveGoal(null)
+              setGoal({ exam: 'TOEIC', date: '', target: '' })
+              setSaved(false)
+            }}
+          >
+            삭제
+          </button>
+        )}
+      </div>
+    </section>
   )
 }

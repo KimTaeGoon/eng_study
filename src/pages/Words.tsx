@@ -1,5 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import { addUserWord } from '../lib/data'
 import { db, type ExamTag, type Source } from '../lib/db'
 import { speak } from '../lib/tts'
@@ -27,8 +28,11 @@ export default function Words() {
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">단어장</h1>
+      <div className="flex items-center gap-2">
+        <Link to="/study" className="px-1 text-2xl text-slate-500" aria-label="단어 카드로">
+          ‹
+        </Link>
+        <h1 className="flex-1 text-2xl font-bold">단어장</h1>
         <button type="button" className="btn-primary py-2" onClick={() => setAdding((v) => !v)}>
           {adding ? '닫기' : '+ 추가'}
         </button>

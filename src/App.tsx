@@ -1,6 +1,11 @@
 import { NavLink, Route, Routes } from 'react-router-dom'
 import AddQuestion from './pages/AddQuestion'
+import AudioPlayer from './pages/AudioPlayer'
+import Dictation from './pages/Dictation'
 import Home from './pages/Home'
+import Practice from './pages/Practice'
+import Speaking from './pages/Speaking'
+import Writing from './pages/Writing'
 import Quiz from './pages/Quiz'
 import QuizPlay from './pages/QuizPlay'
 import Settings from './pages/Settings'
@@ -12,7 +17,7 @@ const tabs = [
   { to: '/', label: '홈', icon: '🏠', end: true },
   { to: '/study', label: '단어 카드', icon: '🃏', end: true },
   { to: '/quiz', label: '문제', icon: '✍️', end: false },
-  { to: '/words', label: '단어장', icon: '📚', end: true },
+  { to: '/practice', label: '듣기·말하기', icon: '🎧', end: false },
   { to: '/settings', label: '설정', icon: '⚙️', end: true },
 ]
 
@@ -27,6 +32,11 @@ export default function App() {
           <Route path="/quiz/play" element={<QuizPlay />} />
           <Route path="/quiz/wrong" element={<WrongNote />} />
           <Route path="/quiz/add" element={<AddQuestion />} />
+          <Route path="/practice" element={<Practice />} />
+          <Route path="/practice/dictation" element={<Dictation />} />
+          <Route path="/practice/audio" element={<AudioPlayer />} />
+          <Route path="/practice/speaking" element={<Speaking />} />
+          <Route path="/practice/writing" element={<Writing />} />
           <Route path="/words" element={<Words />} />
           <Route path="/settings" element={<Settings />} />
         </Routes>

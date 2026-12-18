@@ -43,9 +43,14 @@ export default function Study() {
       <div className="card mt-10 space-y-4 text-center">
         <div className="text-5xl">🎉</div>
         <p className="font-semibold">{done > 0 ? `${done}장 학습 완료!` : '오늘 학습할 카드가 없습니다.'}</p>
-        <Link to="/" className="btn-ghost w-full">
-          홈으로
-        </Link>
+        <div className="grid grid-cols-2 gap-2">
+          <Link to="/words" className="btn-ghost">
+            📚 단어장
+          </Link>
+          <Link to="/" className="btn-ghost">
+            홈으로
+          </Link>
+        </div>
       </div>
     )
   }
@@ -56,6 +61,7 @@ export default function Study() {
       <div className="flex justify-between text-sm text-slate-500">
         <span>{item.isNew ? '🆕 새 단어' : '🔁 복습'}</span>
         <span>남은 카드 {queue.length}</span>
+        <Link to="/words">📚 단어장</Link>
       </div>
 
       <button

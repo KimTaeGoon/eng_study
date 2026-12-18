@@ -76,7 +76,9 @@ export async function grade(item: QueueItem, g: Grade): Promise<Card> {
 
 /** 오늘(또는 어제)까지 연속으로 학습한 날 수 */
 export async function streak(): Promise<number> {
-  const dates = new Set((await db.logs.toArray()).filter((l) => l.reviews > 0 || (l.quizzes ?? 0) > 0).map((l) => l.date))
+  const dates = new Set(
+    (await db.logs.toArray()).filter((l) => l.reviews > 0 || (l.quizzes ?? 0) > 0 || (l.practices ?? 0) > 0).map((l) => l.date),
+  )
   const d = new Date()
   if (!dates.has(today(d))) d.setDate(d.getDate() - 1)
   let n = 0

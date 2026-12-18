@@ -37,6 +37,8 @@ export interface DayLog {
   reviews: number
   newWords: number
   quizzes?: number
+  /** 받아쓰기·말하기·쓰기 연습 횟수 */
+  practices?: number
 }
 
 export interface Meta {
@@ -82,7 +84,32 @@ export interface WrongNote {
   resolved: 0 | 1
 }
 
+/** 말하기 연습 녹음 (기기에만 저장, 용량 때문에 백업 파일에는 포함하지 않음) */
+export interface Recording {
+  id?: number
+  promptId?: string
+  prompt: string
+  blob: Blob
+  mimeType: string
+  durationSec: number
+  transcript?: string
+  createdAt: number
+}
+
+/** 쓰기 연습 답안 */
+export interface Writing {
+  id?: number
+  promptId?: string
+  prompt: string
+  text: string
+  wordCount: number
+  minutes: number
+  createdAt: number
+}
+
 export const db = new Dexie('eng-study') as Dexie & {
+  recordings: EntityTable<Recording, 'id'>
+  writings: EntityTable<Writing, 'id'>
   words: EntityTable<Word, 'id'>
   cards: EntityTable<Card, 'wordId'>
   logs: EntityTable<DayLog, 'date'>
@@ -103,6 +130,11 @@ db.version(2).stores({
   questions: 'id, source, exam, kind',
   attempts: '++id, questionId, at',
   wrongs: 'questionId, resolved, updatedAt',
+})
+
+db.version(3).stores({
+  recordings: '++id, createdAt',
+  writings: '++id, createdAt',
 })
 
 export function today(d = new Date()): string {
